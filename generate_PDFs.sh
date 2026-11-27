@@ -11,6 +11,38 @@ usage() {
 	echo "-h, --help	Disaply this message."
 }
 
+# The publication list is the Zotero collection below, exported by the Better BibTeX plugin.
+# When Zotero is running on this machine the list is fetched before every build;
+# when it is not, the committed publications.bib is used as it is.
+ZOTERO=http://127.0.0.1:23119
+ZOTERO_COLLECTION="My publications"
+
+refresh_publications() {
+	if ! curl -sf -m 5 -o /dev/null "$ZOTERO/connector/ping"; then
+		echo "Zotero is not running: using the committed publications.bib."
+		return
+	fi
+	local tmp
+	tmp=$(mktemp)
+	if curl -sf -m 30 -o "$tmp" "$ZOTERO/better-bibtex/export/collection?/1/${ZOTERO_COLLECTION// /%20}.biblatex" \
+		&& grep -q '^@' "$tmp"; then
+		if cmp -s "$tmp" publications.bib; then
+			echo "publications.bib matches the Zotero collection \"$ZOTERO_COLLECTION\"."
+		else
+			cp "$tmp" publications.bib
+			echo "publications.bib refreshed from the Zotero collection \"$ZOTERO_COLLECTION\"."
+		fi
+	else
+		echo "WARNING: Zotero is running but the collection \"$ZOTERO_COLLECTION\" could not be exported: using the committed publications.bib." >&2
+	fi
+	rm -f "$tmp"
+}
+
+case " $* " in
+	*" -h "*|*" --help "*) ;;
+	*) refresh_publications ;;
+esac
+
 if [ $# -ne 0 ] 
 then
 	while :; do
