@@ -1,0 +1,45 @@
+% Publications come from publications.bib through biblatex: every @article under "Journal articles", every @online
+% under "Preprints", newest first, labelled [J3] ... [J1] and [P1] (the count of the group down to 1).
+% backend=bibtex runs everywhere latexmk does; backend=biber is a one-word switch where biber is installed.
+\usepackage[backend=bibtex,style=numeric,sorting=ydnt,giveninits=true,maxbibnames=99,defernumbers=true]{biblatex}
+\addbibresource{publications.bib}
+\newcommand{\pubGroup}[1]{\vspace{4pt}{\small\textbf{#1}}}
+\renewcommand*{\bibfont}{\small}
+\renewcommand*{\finalnamedelim}{\addcomma\space}
+\renewcommand*{\newunitpunct}{\addperiod\space}
+\setlength{\bibitemsep}{3pt}
+\renewcommand*{\finentrypunct}{}
+% the owner of the CV in bold, by family name, always with the one initial (the journals differ on the middle name)
+\newcommand{\cvOwnerFamily}{Renner}
+\newcommand{\cvOwnerInitial}{D\adddot}
+\DeclareNameAlias{author}{given-family}
+\renewcommand*{\mkbibnamefamily}[1]{\ifdefstrequal{\namepartfamily}{\cvOwnerFamily}{\mkbibbold{#1}}{#1}}
+\renewcommand*{\mkbibnamegiven}[1]{\ifdefstrequal{\namepartfamily}{\cvOwnerFamily}{\mkbibbold{\cvOwnerInitial}}{#1}}
+% the title and the printed identifier both link to the paper
+\DeclareFieldFormat[article,online]{title}{\iffieldundef{url}{#1}{\href{\thefield{url}}{#1}}}
+\DeclareFieldFormat{journaltitle}{\mkbibemph{#1}}
+\DeclareFieldFormat{volume}{#1}
+\DeclareFieldFormat[article]{number}{\mkbibparens{#1}}
+\DeclareFieldFormat{pages}{#1}
+\DeclareFieldFormat{doi}{\href{https://doi.org/#1}{\color{urlcolor}doi:#1}}
+\DeclareFieldFormat{eprint}{\href{https://arxiv.org/abs/#1}{\color{urlcolor}arXiv:#1}}
+\DeclareBibliographyDriver{article}{%
+  \printnames{author}\newunit
+  \printfield{title}\newunit
+  \printfield{journaltitle}\setunit{\addspace}\printfield{volume}\setunit{\addspace}\printfield{number}%
+  \setunit{\addcomma\space}\printfield{pages}\setunit{\addspace}\printfield[parens]{year}\newunit
+  \printfield{doi}\finentry}
+\DeclareBibliographyDriver{online}{%
+  \printnames{author}\newunit
+  \printfield{title}\newunit
+  \printtext{Preprint}\setunit{\addspace}\printfield[parens]{year}\newunit
+  \printfield{eprint}\finentry}
+% labels count down inside each group: the newest entry carries the size of the group
+\AtDataInput{\csnumgdef{pubcount:\thefield{entrytype}}{\csuse{pubcount:\thefield{entrytype}}+1}}
+\DeclareFieldFormat{labelnumber}{\number\numexpr\csuse{pubcount:\thefield{entrytype}}+1-#1\relax}
+\defbibenvironment{bibliography}
+  {\list{\printtext[labelnumberwidth]{\printfield{labelprefix}\printfield{labelnumber}}}
+        {\setlength{\leftmargin}{2.6em}\setlength{\labelwidth}{2.1em}\setlength{\labelsep}{0.5em}%
+         \setlength{\itemsep}{\bibitemsep}\setlength{\parsep}{0pt}\setlength{\topsep}{2pt}}}
+  {\endlist}
+  {\item}

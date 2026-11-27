@@ -75,12 +75,8 @@
 	\end{tabular*}\vspace{-5pt}
 }
 \newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
-% Publications: one entry = label, authors, title, venue, link target, printed link text.
-% The title and the printed identifier both link to the paper.
-\newcommand{\pubGroup}[1]{\vspace{4pt}{\small\textbf{#1}}}
-\newcommand{\pubListStart}{\begin{itemize}[leftmargin=2.6em, labelsep=0.5em, itemsep=1pt, topsep=2pt]}
-\newcommand{\pubListEnd}{\end{itemize}}
-\newcommand{\pubItem}[6]{\item[{\small[#1]}]{\small #2. \href{#5}{#3}. #4. \href{#5}{\color{urlcolor}#6}}}
+% Publications: the list is publications.bib, its layout publications-setup.tex (shared with other versions of the CV)
+\input{publications-setup}
 \renewcommand{\labelitemii}{$\circ$}
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
@@ -175,30 +171,13 @@
 
 % PROJECTS
 \section{Publications}
-
+\nocite{*}
 \pubGroup{Journal articles}
-\pubListStart
-\pubItem{J3}{J. Y. Xing, B. Xia, \textbf{D. Renner}, C. D. Cantwell, D. Moxey, R. M. Kirby, S. J. Sherwin}
-{Architecture-aware $h$-to-$p$ optimisation: Spectral/$hp$ element operators for mixed-element meshes}
-{\textit{Computer Physics Communications} 330, 110467 (2027)}
-{https://doi.org/10.1016/j.cpc.2026.110467}{doi:10.1016/j.cpc.2026.110467}
-\pubItem{J2}{\textbf{D. Renner}, M. Li, J. Alcantara, N. Buxo Carinhas, D. Garcia}
-{Cell Culture Media Release Using Inline Raman Spectroscopy and Artificial Neural Networks}
-{\textit{Industrial \& Engineering Chemistry Research} 65 (5), 2502--2510 (2026)}
-{https://doi.org/10.1021/acs.iecr.5c03017}{doi:10.1021/acs.iecr.5c03017}
-\pubItem{J1}{L. Grubi\v{s}i\'c, R. Hiptmair, \textbf{D. Renner}}
-{Detecting Near Resonances in Acoustic Scattering}
-{\textit{Journal of Scientific Computing} 96, 81 (2023)}
-{https://doi.org/10.1007/s10915-023-02284-5}{doi:10.1007/s10915-023-02284-5}
-\pubListEnd
-
+\newrefcontext[labelprefix=J]
+\printbibliography[heading=none,type=article,resetnumbers=true]
 \pubGroup{Preprints}
-\pubListStart
-\pubItem{P1}{\textbf{D. Renner}, G. Kissas}
-{Accelerated Patient-Specific Calibration via Differentiable Hemodynamics Simulations}
-{Preprint (2024)}
-{https://arxiv.org/abs/2412.14572}{arXiv:2412.14572}
-\pubListEnd
+\newrefcontext[labelprefix=P]
+\printbibliography[heading=none,type=online,resetnumbers=true]
 % ---
 
 % EXPERIENCE
