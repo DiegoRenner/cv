@@ -24,6 +24,14 @@ This script generates the dark and light themed CV PDFs according to the argumen
 \-d, --dark Generate CV with dark theme. \
 \-h, --help Disaply this message.
 
+## Publications
+
+The publication list is not typed into `cv.tex`. It is read from `publications.bib` and laid out by `publications-setup.tex`: every `@article` is printed under "Journal articles" and every `@online` under "Preprints", newest first, with the name set in `\cvOwnerFamily` in bold.
+
+`publications.bib` is meant to be the automatic export of a Zotero collection: with the Better BibTeX plugin, right-click the collection, "Export Collection", format "Better BibLaTeX", tick "Keep updated" and save over `publications.bib`. After that, add or change papers in Zotero and regenerate the PDFs.
+
+The build uses `bibtex`, which `latexmk` runs by itself. Where `biber` is installed, `backend=biber` in `publications-setup.tex` is a one-word switch.
+
 ## License
 
 Format is MIT but all the data is owned by Diego Renner.
