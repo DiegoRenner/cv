@@ -28,7 +28,7 @@ This script generates the dark and light themed CV PDFs according to the argumen
 
 The publication list is not typed into `cv.tex`. It is read from `publications.bib` and laid out by `publications-setup.tex`: every `@article` is printed under "Journal articles" and every `@online` under "Preprints", newest first, with the name set in `\cvOwnerFamily` in bold.
 
-`publications.bib` is the export of the Zotero collection "My publications" (Better BibTeX plugin, BibLaTeX format). `generate_PDFs.sh` fetches it from Zotero before every build when Zotero is running on the same machine, and uses the committed file when it is not. So: add or change papers in Zotero, put them in that collection, run the script and commit the changed `publications.bib` with the PDFs. The collection's name is set at the top of the script.
+`publications.bib` is the export of the Zotero collection "My publications" (Better BibTeX plugin, BibLaTeX format). `generate_PDFs.sh` fetches it from Zotero before every build. When Zotero is not running on the machine, the script starts it without a window for the fetch and closes it again; where that is not possible it uses the committed file. So: add or change papers in Zotero, put them in that collection, run the script and commit the changed `publications.bib` with the PDFs. The collection's name is set at the top of the script.
 
 The build uses `bibtex`, which `latexmk` runs by itself. Where `biber` is installed, `backend=biber` in `publications-setup.tex` is a one-word switch.
 

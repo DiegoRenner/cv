@@ -12,14 +12,36 @@ usage() {
 }
 
 # The publication list is the Zotero collection below, exported by the Better BibTeX plugin.
-# When Zotero is running on this machine the list is fetched before every build;
-# when it is not, the committed publications.bib is used as it is.
+# The list is fetched before every build from the Zotero running on this machine.
+# When Zotero is not running it is started without a window for the fetch and
+# closed again; where that is not possible the committed publications.bib is used.
 ZOTERO=http://127.0.0.1:23119
 ZOTERO_COLLECTION="My publications"
 
+# Starts Zotero without a window and waits until Better BibTeX answers.
+start_hidden_zotero() {
+	command -v zotero >/dev/null || return 1
+	zotero --headless >/dev/null 2>&1 &
+	hidden_zotero=$!
+	for _ in $(seq 30); do
+		[ "$(curl -sf -m 2 "$ZOTERO/better-bibtex/cayw?probe=true")" = ready ] && return 0
+		sleep 1
+	done
+	return 1
+}
+
+stop_hidden_zotero() {
+	[ -n "$hidden_zotero" ] || return 0
+	kill "$hidden_zotero" 2>/dev/null
+	wait "$hidden_zotero" 2>/dev/null
+	hidden_zotero=""
+}
+
 refresh_publications() {
-	if ! curl -sf -m 5 -o /dev/null "$ZOTERO/connector/ping"; then
-		echo "Zotero is not running: using the committed publications.bib."
+	hidden_zotero=""
+	if ! curl -sf -m 5 -o /dev/null "$ZOTERO/connector/ping" && ! start_hidden_zotero; then
+		stop_hidden_zotero
+		echo "Zotero is not running and could not be started: using the committed publications.bib."
 		return
 	fi
 	local tmp
@@ -36,6 +58,7 @@ refresh_publications() {
 		echo "WARNING: Zotero is running but the collection \"$ZOTERO_COLLECTION\" could not be exported: using the committed publications.bib." >&2
 	fi
 	rm -f "$tmp"
+	stop_hidden_zotero
 }
 
 case " $* " in
