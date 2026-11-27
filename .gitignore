@@ -10,3 +10,10 @@ aux/
 *.synctex.gz
 
 cv.pdf
+
+## Bibliography (biblatex with bibtex) build files
+*.bbl
+*.blg
+*-blx.bib
+*.run.xml
+*.bcf
